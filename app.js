@@ -100,14 +100,19 @@ function setGroup(group, value) {
 
   [...group.children].forEach((card, index) => {
     const next = digits[index];
-    if (card.dataset.value === next) return;
+    const current = card.dataset.value;
+    if (current === next) return;
+
+    // Keep the old lower half visible while the old top flips away; then flip
+    // the new lower half into place. This produces a real split-flap motion.
     card.dataset.value = next;
-    card.querySelector('.flip-top').textContent = next;
-    card.querySelector('.flip-bottom').textContent = next;
+    setFlipFace(card, '.flip-static-top', next);
+    setFlipFace(card, '.flip-static-bottom', current);
+    setFlipFace(card, '.flip-flap-top', current);
+    setFlipFace(card, '.flip-flap-bottom', next);
     card.classList.remove('is-turning');
     void card.offsetWidth;
     card.classList.add('is-turning');
-    window.setTimeout(() => card.classList.remove('is-turning'), 380);
   });
 }
 
@@ -116,14 +121,33 @@ function createFlipDigit(digit) {
   card.className = 'flip-digit';
   card.dataset.value = digit;
   card.setAttribute('aria-hidden', 'true');
-  const top = document.createElement('span');
-  top.className = 'flip-half flip-top';
-  top.textContent = digit;
-  const bottom = document.createElement('span');
-  bottom.className = 'flip-half flip-bottom';
-  bottom.textContent = digit;
-  card.append(top, bottom);
+  card.append(
+    createFlipFace('flip-static-top', digit),
+    createFlipFace('flip-static-bottom', digit),
+    createFlipFace('flip-flap-top', digit),
+    createFlipFace('flip-flap-bottom', digit),
+  );
+  card.querySelector('.flip-flap-bottom').addEventListener('animationend', (event) => {
+    if (event.animationName !== 'flip-bottom-in') return;
+    const value = card.dataset.value;
+    setFlipFace(card, '.flip-static-bottom', value);
+    card.classList.remove('is-turning');
+  });
   return card;
+}
+
+function createFlipFace(className, digit) {
+  const face = document.createElement('span');
+  face.className = `flip-face ${className}`;
+  const glyph = document.createElement('span');
+  glyph.className = 'flip-glyph';
+  glyph.textContent = digit;
+  face.append(glyph);
+  return face;
+}
+
+function setFlipFace(card, selector, digit) {
+  card.querySelector(`${selector} .flip-glyph`).textContent = digit;
 }
 
 function renderTime(totalSeconds) {
