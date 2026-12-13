@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="A focused, elegant study timer with countdown, Pomodoro, stopwatch, flip clock, and personal task list.">
+  <title>Studyspace — Focus timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Studyspace home">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.8 27.7 10.5v11L16 28.2 4.3 21.5v-11L16 3.8Z"/><path d="M11 20.4V11.6l10 8.8v-8.8"/></svg></span>
+      <span class="brand-name">studyspace<span class="brand-period">.</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="local-badge"><span class="live-dot"></span> PRIVATE SESSION</span>
+      <button class="account-button" id="authButton">Sign in / Create account</button>
+      <button class="avatar-button" id="profileButton" aria-label="Open profile" title="Profile" hidden>S</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="welcome-line"><span class="eyebrow">YOUR FOCUS SPACE</span><span class="welcome-divider"></span><span class="welcome-caption">A little progress, every day.</span></div>
+
+    <section class="timer-card glass-card" aria-label="Study timer">
+      <div class="card-glow" aria-hidden="true"></div>
+      <div class="mode-switch" role="tablist" aria-label="Timer mode">
+        <button class="mode-button is-active" data-mode="timer" role="tab" aria-selected="true"><span class="mode-icon">◷</span><span>Timer</span></button>
+        <button class="mode-button" data-mode="clock" role="tab" aria-selected="false"><span class="mode-icon">◉</span><span>Clock</span></button>
+        <button class="mode-button" data-mode="pomodoro" role="tab" aria-selected="false"><span class="mode-icon">◌</span><span>Pomodoro</span></button>
+        <button class="mode-button" data-mode="stopwatch" role="tab" aria-selected="false"><span class="mode-icon">⏱</span><span>Stopwatch</span></button>
+      </div>
+
+      <div class="timer-content">
+        <div class="timer-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span id="timerLabel">Set duration</span><span class="phase-badge" id="phaseBadge" hidden>FOCUS 1 / 4</span></div>
+
+        <div class="time-display" id="timeDisplay" aria-live="polite" aria-label="Timer time">
+          <span class="digit-group" id="hoursDisplay">00</span><span class="time-colon">:</span><span class="digit-group" id="minutesDisplay">25</span><span class="time-colon">:</span><span class="digit-group" id="secondsDisplay">00</span>
+        </div>
+        <div class="time-units" id="timeUnits" aria-hidden="true"><span>HOURS</span><span>MINUTES</span><span>SECONDS</span></div>
+        <div class="clock-date" id="clockDate" hidden></div>
+
+        <div class="duration-editor" id="durationEditor">
+          <span class="editor-label">SESSION LENGTH</span>
+          <div class="time-fields">
+            <label class="time-field"><input id="hoursInput" type="text" inputmode="numeric" maxlength="2" placeholder="00" aria-label="Hours"><span>HR</span></label>
+            <span class="field-colon">:</span>
+            <label class="time-field"><input id="minutesInput" type="text" inputmode="numeric" maxlength="2" placeholder="25" value="25" aria-label="Minutes"><span>MIN</span></label>
+            <span class="field-colon">:</span>
+            <label class="time-field"><input id="secondsInput" type="text" inputmode="numeric" maxlength="2" placeholder="00" aria-label="Seconds"><span>SEC</span></label>
+          </div>
+          <div class="preset-row" aria-label="Quick durations">
+            <button class="preset-button" data-minutes="15">15 min</button>
+            <button class="preset-button is-selected" data-minutes="25">25 min</button>
+            <button class="preset-button" data-minutes="45">45 min</button>
+            <button class="preset-button" data-minutes="60">1 hour</button>
+            <button class="preset-button" data-minutes="120">2 hours</button>
+          </div>
+        </div>
+
+        <div class="session-note" id="sessionNote">Make this block yours.</div>
+
+        <div class="action-row">
+          <button class="start-button" id="startButton"><span class="play-icon" aria-hidden="true"></span><span>Start focus</span></button>
+          <button class="icon-action reset-action" id="resetButton" aria-label="Reset timer" title="Reset" hidden><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button>
+          <button class="icon-action skip-action" id="skipButton" aria-label="Skip break" title="Skip break" hidden><svg viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4Z"/><path d="M19 5v14"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card-bottomline"><span><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.2c0 4.7 3.2 8.4 7.5 9.8 4.3-1.4 7.5-5.1 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>Saved privately on this device</span><span class="bottom-separator"></span><span id="sessionCount">Ready when you are</span></div>
+    </section>
+
+    <section class="utility-bar" aria-label="Timer options">
+      <button class="utility-button" id="roomsButton" aria-label="Open private rooms"><svg viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="m4.5 8.5 7.5 4.3 7.5-4.3M12 13v7"/></svg><span>Rooms</span></button>
+      <button class="utility-button" id="tasksButton" aria-label="Open tasks"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Tasks</span><span class="task-count" id="taskCount"></span></button>
+      <button class="utility-button" id="soundButton" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Sound</span><span class="utility-state" id="soundState">Off</span></button>
+      <button class="utility-button" id="flipButton" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 12h16"/><path d="M12 6v2m0 8v2"/></svg><span>Flip clock</span></button>
+      <div class="appearance-wrap">
+        <button class="utility-button" id="appearanceButton" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.6-3.2 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><path d="M7.5 10h.01M10 6.5h.01M15 7h.01M17 11h.01"/></svg><span>Appearance</span></button>
+        <div class="appearance-menu glass-card" id="appearanceMenu" hidden>
+          <div class="menu-title">Choose your atmosphere</div>
+          <button class="theme-option is-current" data-theme="black"><span class="theme-swatch swatch-black"></span><span>Liquid black</span><span class="theme-check">✓</span></button>
+          <button class="theme-option" data-theme="violet"><span class="theme-swatch swatch-violet"></span><span>After hours</span><span class="theme-check">✓</span></button>
+          <button class="theme-option" data-theme="sage"><span class="theme-swatch swatch-sage"></span><span>Quiet sage</span><span class="theme-check">✓</span></button>
+          <button class="theme-option" data-theme="amber"><span class="theme-swatch swatch-amber"></span><span>Soft amber</span><span class="theme-check">✓</span></button>
+        </div>
+      </div>
+      <button class="utility-button" id="miniButton" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span>Mini</span></button>
+      <button class="utility-button" id="fullscreenButton"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg><span>Full screen</span></button>
+    </section>
+
+    <div class="quiet-footer"><span class="footer-sparkle">✦</span><span>One thing at a time.</span><span class="credit-separator">·</span><span class="creator-credit">Created by Xtamim</span></div>
+  </main>
+
+  <button class="mini-exit" id="miniExitButton" aria-label="Exit mini mode"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg><span>Exit mini mode</span><kbd>Esc</kbd></button>
+
+  <dialog class="auth-dialog glass-card" id="authDialog" aria-labelledby="authTitle">
+    <div class="dialog-heading"><div><span class="eyebrow">YOUR STUDYSPACE ACCOUNT</span><h2 id="authTitle">Welcome back</h2></div><button class="dialog-close" id="closeAuth" aria-label="Close sign in">×</button></div>
+    <div class="auth-tabs" role="tablist"><button type="button" class="auth-tab is-active" data-auth-mode="signin">Sign in</button><button type="button" class="auth-tab" data-auth-mode="signup">Create account</button></div>
+    <form class="auth-form" id="authForm">
+      <label class="form-field" id="displayNameField" hidden><span>Display name</span><input id="authDisplayName" maxlength="60" autocomplete="name" placeholder="How should we call you?"></label>
+      <label class="form-field"><span>Email</span><input id="authEmail" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+      <label class="form-field"><span>Password</span><input id="authPassword" type="password" required minlength="10" maxlength="128" autocomplete="current-password" placeholder="At least 10 characters"></label>
+      <button class="form-link" type="button" id="forgotPassword">Forgot password?</button>
+      <button class="form-submit" type="submit" id="authSubmit">Sign in</button>
+    </form>
+    <p class="dialog-message" id="authMessage" role="status" aria-live="polite"></p>
+    <p class="privacy-hint">Your profile starts private. You can choose who sees it later.</p>
+  </dialog>
+
+  <dialog class="profile-dialog glass-card" id="profileDialog" aria-labelledby="profileTitle">
+    <div class="dialog-heading"><div><span class="eyebrow">YOUR ACCOUNT</span><h2 id="profileTitle">Profile & privacy</h2></div><button class="dialog-close" id="closeProfile" aria-label="Close profile">×</button></div>
+    <form class="profile-form" id="profileForm">
+      <label class="form-field"><span>Display name</span><input id="profileName" maxlength="60" required></label>
+      <label class="form-field"><span>Username</span><div class="handle-input"><span>@</span><input id="profileHandle" maxlength="24" pattern="[a-z0-9_]{3,24}" placeholder="lowercase_letters"></div><small>3–24 lowercase letters, numbers, or underscores.</small></label>
+      <label class="form-field"><span>About you</span><textarea id="profileBio" rows="3" maxlength="180" placeholder="A little about your study goals…"></textarea></label>
+      <label class="form-field"><span>Profile visibility</span><select id="profileVisibility"><option value="private">Private — only me</option><option value="room_members">Room members I share a room with</option><option value="public">Public — anyone</option></select></label>
+      <label class="form-field"><span>Avatar accent</span><select id="profileColor"><option value="violet">Violet</option><option value="blue">Blue</option><option value="sage">Sage</option><option value="rose">Rose</option><option value="amber">Amber</option></select></label>
+      <p class="privacy-hint">Room hosts will see your display name when you request to join. Your profile visibility does not expose private room details.</p>
+      <button class="form-submit" type="submit">Save profile</button>
+    </form>
+    <button class="signout-button" id="signOutButton">Sign out</button>
+    <p class="dialog-message" id="profileMessage" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog class="rooms-dialog glass-card" id="roomsDialog" aria-labelledby="roomsTitle">
+    <div class="dialog-heading"><div><span class="eyebrow">FOCUS TOGETHER, PRIVATELY</span><h2 id="roomsTitle">Study rooms</h2></div><button class="dialog-close" id="closeRooms" aria-label="Close rooms">×</button></div>
+    <div class="rooms-grid">
+      <section class="room-create-panel"><h3>Create a private room</h3><form class="room-form" id="createRoomForm"><label class="form-field"><span>Room name</span><input id="roomName" maxlength="70" required placeholder="e.g. Tuesday study group"></label><label class="form-field"><span>Short description <small>optional</small></span><textarea id="roomDescription" rows="2" maxlength="240" placeholder="What are you working on?"></textarea></label><button class="form-submit" type="submit">Create room</button></form></section>
+      <section class="room-join-panel"><h3>Request to join</h3><p>Open an invite link or paste its invite code. The room host must approve your request.</p><form class="room-form" id="joinRoomForm"><label class="form-field"><span>Invite link or code</span><input id="roomInviteInput" maxlength="500" placeholder="Paste a private invite"></label><button class="form-submit secondary-submit" type="submit">Request access</button></form></section>
+    </div>
+    <div class="room-status" id="roomStatus" role="status" aria-live="polite"></div>
+    <section class="room-list-section"><h3>Your rooms & requests</h3><div class="room-list" id="roomList"><div class="room-empty">Sign in to create or join private study rooms.</div></div></section>
+    <section class="room-detail" id="roomDetail" hidden>
+      <div class="room-detail-heading"><div><span class="eyebrow">PRIVATE STUDY ROOM</span><h3 id="selectedRoomName"></h3><p id="selectedRoomDescription"></p></div><button class="icon-action" id="closeRoomDetail" aria-label="Close room details">×</button></div>
+      <div class="room-invite-tools" id="roomInviteTools"><button class="form-submit secondary-submit" id="createInviteButton" type="button">Create invite link</button><button class="room-revoke-button" id="revokeInviteButton" type="button">Revoke active invite</button><div class="invite-link-result" id="inviteLinkResult" hidden><input id="inviteLinkValue" readonly aria-label="Private room invite link"><button class="copy-invite-button" id="copyInviteButton" type="button">Copy</button></div><p class="privacy-hint">New members request access; only a host-approved request grants room membership. Invites expire after seven days.</p></div>
+      <div class="room-subsection"><h4>People</h4><ul class="room-people-list" id="roomPeopleList"></ul></div>
+      <div class="room-subsection" id="pendingRequestsSection"><h4>Requests to join</h4><ul class="room-request-list" id="roomRequestList"></ul></div>
+      <button class="room-danger-button" id="roomExitButton" type="button">Leave room</button>
+    </section>
+  </dialog>
+
+  <dialog class="tasks-dialog glass-card" id="tasksDialog" aria-labelledby="tasksTitle">
+    <div class="dialog-heading"><div><span class="eyebrow">STAY ON TRACK</span><h2 id="tasksTitle">Your tasks</h2></div><button class="dialog-close" id="closeTasks" aria-label="Close tasks">×</button></div>
+    <form class="task-form" id="taskForm"><input id="taskInput" maxlength="100" placeholder="Add a small, clear next step…" autocomplete="off"><button type="submit" aria-label="Add task">Add</button></form>
+    <ul class="task-list" id="taskList"></ul>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
