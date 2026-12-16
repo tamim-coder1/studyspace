@@ -181,7 +181,7 @@ function render() {
   const isStopwatch = activeMode === 'stopwatch';
   const isPomodoro = activeMode === 'pomodoro';
   ui.editor.hidden = isClock || isStopwatch || isPomodoro || state.status !== 'idle';
-  ui.units.hidden = isClock;
+  ui.units.hidden = isClock || flipEnabled;
   ui.clockDate.hidden = !isClock;
   ui.reset.hidden = isClock || state.status === 'idle';
   ui.skip.hidden = !(isPomodoro && state.phase !== 'focus' && state.status !== 'running');
@@ -196,7 +196,10 @@ function render() {
   } else {
     ui.start.hidden = false;
     ui.timerLabel.textContent = isStopwatch ? 'Stopwatch' : state.status === 'running' ? 'Time remaining' : isPomodoro ? 'Pomodoro session' : 'Set duration';
-    ui.start.querySelector('span:last-child').textContent = state.status === 'running' ? 'Pause session' : state.status === 'paused' ? 'Resume session' : isStopwatch ? 'Start stopwatch' : isPomodoro ? (state.phase === 'focus' ? 'Start focus' : 'Start break') : state.status === 'complete' ? 'Start again' : 'Start focus';
+    const startLabel = state.status === 'running' ? 'Pause session' : state.status === 'paused' ? 'Resume session' : isStopwatch ? 'Start stopwatch' : isPomodoro ? (state.phase === 'focus' ? 'Start focus' : 'Start break') : state.status === 'complete' ? 'Start again' : 'Start focus';
+    ui.start.querySelector('span:last-child').textContent = startLabel;
+    ui.start.setAttribute('aria-label', startLabel);
+    ui.start.title = startLabel;
     ui.start.classList.toggle('is-pause', state.status === 'running');
     if (isStopwatch) {
       renderTime(state.elapsed);
@@ -276,6 +279,9 @@ function syncInterval() {
 function setMode(mode) {
   if (mode === activeMode) return;
   activeMode = mode;
+  // A mode switch is a new time source (clock, countdown, stopwatch, or Pomodoro).
+  // Repaint the cards instead of animating stale digits from the previous mode.
+  [ui.hours, ui.minutes, ui.seconds].forEach((group) => { delete group.dataset.flipReady; });
   engine.setMode(mode);
   if (mode === 'timer') writeDurationInputs(engine.duration);
   if (mode === 'pomodoro') writeDurationInputs(25 * 60);
@@ -348,6 +354,11 @@ ui.appearanceButton.addEventListener('click', () => {
 function applyTheme(theme) {
   if (theme === 'black') document.body.removeAttribute('data-theme');
   else document.body.dataset.theme = theme;
+  if (theme === 'flip-noir') {
+    flipEnabled = true;
+    safeSet('studyspace-flip', 'true');
+    [ui.hours, ui.minutes, ui.seconds].forEach((group) => { delete group.dataset.flipReady; });
+  }
   safeSet('studyspace-theme', theme);
   ui.themeOptions.forEach((option) => option.classList.toggle('is-current', option.dataset.theme === theme));
 }
@@ -355,6 +366,7 @@ ui.themeOptions.forEach((option) => option.addEventListener('click', () => {
   applyTheme(option.dataset.theme);
   ui.appearanceMenu.hidden = true;
   ui.appearanceButton.setAttribute('aria-expanded', 'false');
+  render();
 }));
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.appearance-wrap')) {
@@ -461,7 +473,7 @@ initRooms(supabase, accountController);
 window.setInterval(() => { if (activeMode === 'clock') renderClock(); }, 500);
 
 const savedTheme = safeGet('studyspace-theme', 'black');
-applyTheme(['black', 'violet', 'sage', 'amber'].includes(savedTheme) ? savedTheme : 'black');
+applyTheme(['black', 'violet', 'sage', 'amber', 'flip-noir'].includes(savedTheme) ? savedTheme : 'black');
 writeDurationInputs(engine.duration);
 renderTasks();
 render();

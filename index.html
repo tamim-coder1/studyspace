@@ -79,20 +79,21 @@
     <section class="utility-bar" aria-label="Timer options">
       <button class="utility-button" id="roomsButton" aria-label="Open private rooms"><svg viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="m4.5 8.5 7.5 4.3 7.5-4.3M12 13v7"/></svg><span>Rooms</span></button>
       <button class="utility-button" id="tasksButton" aria-label="Open tasks"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Tasks</span><span class="task-count" id="taskCount"></span></button>
-      <button class="utility-button" id="soundButton" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Sound</span><span class="utility-state" id="soundState">Off</span></button>
-      <button class="utility-button" id="flipButton" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 12h16"/><path d="M12 6v2m0 8v2"/></svg><span>Flip clock</span></button>
+      <button class="utility-button" id="soundButton" aria-label="Toggle timer sound" title="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Sound</span><span class="utility-state" id="soundState">Off</span></button>
+      <button class="utility-button" id="flipButton" aria-label="Toggle flip clock" title="Flip clock" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 12h16"/><path d="M12 6v2m0 8v2"/></svg><span>Flip clock</span></button>
       <div class="appearance-wrap">
-        <button class="utility-button" id="appearanceButton" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.6-3.2 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><path d="M7.5 10h.01M10 6.5h.01M15 7h.01M17 11h.01"/></svg><span>Appearance</span></button>
+        <button class="utility-button" id="appearanceButton" aria-label="Open appearance options" title="Appearance" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.6-3.2 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><path d="M7.5 10h.01M10 6.5h.01M15 7h.01M17 11h.01"/></svg><span>Appearance</span></button>
         <div class="appearance-menu glass-card" id="appearanceMenu" hidden>
           <div class="menu-title">Choose your atmosphere</div>
           <button class="theme-option is-current" data-theme="black"><span class="theme-swatch swatch-black"></span><span>Liquid black</span><span class="theme-check">✓</span></button>
           <button class="theme-option" data-theme="violet"><span class="theme-swatch swatch-violet"></span><span>After hours</span><span class="theme-check">✓</span></button>
           <button class="theme-option" data-theme="sage"><span class="theme-swatch swatch-sage"></span><span>Quiet sage</span><span class="theme-check">✓</span></button>
           <button class="theme-option" data-theme="amber"><span class="theme-swatch swatch-amber"></span><span>Soft amber</span><span class="theme-check">✓</span></button>
+          <button class="theme-option" data-theme="flip-noir"><span class="theme-swatch swatch-flip-noir"></span><span>Flip Noir</span><span class="theme-check">✓</span></button>
         </div>
       </div>
-      <button class="utility-button" id="miniButton" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span>Mini</span></button>
-      <button class="utility-button" id="fullscreenButton"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg><span>Full screen</span></button>
+      <button class="utility-button" id="miniButton" aria-label="Toggle mini mode" title="Mini mode" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span>Mini</span></button>
+      <button class="utility-button" id="fullscreenButton" aria-label="Toggle full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg><span>Full screen</span></button>
     </section>
 
     <div class="quiet-footer"><span class="footer-sparkle">✦</span><span>One thing at a time.</span><span class="credit-separator">·</span><span class="creator-credit">Created by Xtamim</span></div>
